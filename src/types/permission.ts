@@ -10,3 +10,6 @@ export interface Role {
 export interface PermissionMatrix {
   [roleName: string]: Role;
 }
+export interface User {
+  roles: string[];
+}
