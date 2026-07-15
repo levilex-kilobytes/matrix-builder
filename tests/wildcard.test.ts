@@ -4,29 +4,44 @@ import { hasPermission } from "../src/services/permissionService";
 describe("Wildcard Rules", () => {
   it("allows every action on a resource when a wildcard is used", () => {
     const user = {
+      id: "admin-1",
       roles: ["admin"],
     };
 
-    expect(hasPermission(user, "read", "article")).toBe(true);
-    expect(hasPermission(user, "update", "article")).toBe(true);
-    expect(hasPermission(user, "publish", "article")).toBe(true);
-    expect(hasPermission(user, "archive", "article")).toBe(true);
+    const resource = {
+      ownerId: "user-1",
+    };
+
+    expect(hasPermission(user, "read", "article", resource)).toBe(true);
+    expect(hasPermission(user, "update", "article", resource)).toBe(true);
+    expect(hasPermission(user, "publish", "article", resource)).toBe(true);
+    expect(hasPermission(user, "archive", "article", resource)).toBe(true);
   });
 
   it("allows actions that are not explicitly listed", () => {
     const user = {
+      id: "admin-1",
       roles: ["admin"],
     };
 
-    expect(hasPermission(user, "approve", "article")).toBe(true);
+    const resource = {
+      ownerId: "user-1",
+    };
+
+    expect(hasPermission(user, "approve", "article", resource)).toBe(true);
   });
 
   it("allows wildcard and specific rules to exist together", () => {
     const user = {
+      id: "admin-1",
       roles: ["admin", "viewer"],
     };
 
-    expect(hasPermission(user, "read", "article")).toBe(true);
-    expect(hasPermission(user, "publish", "article")).toBe(true);
+    const resource = {
+      ownerId: "user-1",
+    };
+
+    expect(hasPermission(user, "read", "article", resource)).toBe(true);
+    expect(hasPermission(user, "publish", "article", resource)).toBe(true);
   });
 });

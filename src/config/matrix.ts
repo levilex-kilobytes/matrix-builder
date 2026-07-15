@@ -25,11 +25,15 @@ export const matrix: PermissionMatrix = {
     allow: [
       {
         resource: "article",
-        actions: ["read", "update"],
+        actions: ["read"],
+      },
+      {
+        resource: "article",
+        actions: ["update"],
+        ownership: "own",
       },
     ],
   },
-
   viewer: {
     allow: [
       {
