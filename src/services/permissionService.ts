@@ -6,7 +6,6 @@ validateMatrix(matrix);
 export function getPermissionMatrix(): PermissionMatrix {
   return matrix;
 }
-
 export function hasPermission(
   user: User,
   action: string,
@@ -18,6 +17,8 @@ export function hasPermission(
     return false;
   }
 
+  let allowed = false;
+
   for (const roleName of user.roles) {
     const role = permissionMatrix[roleName];
 
@@ -25,15 +26,28 @@ export function hasPermission(
       continue;
     }
 
+    if (role.deny) {
+      for (const rule of role.deny) {
+        const sameResource = rule.resource === resource;
+        const sameAction =
+          rule.actions.includes(action) || rule.actions.includes("*");
+
+        if (sameResource && sameAction) {
+          return false;
+        }
+      }
+    }
+
     for (const rule of role.allow) {
       const sameResource = rule.resource === resource;
-      const sameAction = rule.actions.includes(action);
+      const sameAction =
+        rule.actions.includes(action) || rule.actions.includes("*");
 
       if (sameResource && sameAction) {
-        return true;
+        allowed = true;
       }
     }
   }
 
-  return false;
+  return allowed;
 }

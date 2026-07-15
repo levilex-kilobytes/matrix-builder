@@ -5,11 +5,18 @@ export const matrix: PermissionMatrix = {
     allow: [
       {
         resource: "article",
-        actions: ["create", "read", "update", "delete"],
+        actions: ["*"],
       },
       {
         resource: "user",
-        actions: ["create", "read", "update", "delete"],
+        actions: ["*"],
+      },
+    ],
+
+    deny: [
+      {
+        resource: "user",
+        actions: ["delete"],
       },
     ],
   },

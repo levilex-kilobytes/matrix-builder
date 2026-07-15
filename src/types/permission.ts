@@ -5,6 +5,7 @@ export interface PermissionRule {
 
 export interface Role {
   allow: PermissionRule[];
+  deny?: PermissionRule[];
 }
 
 export interface PermissionMatrix {
