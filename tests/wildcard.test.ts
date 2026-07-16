@@ -44,4 +44,29 @@ describe("Wildcard Rules", () => {
     expect(hasPermission(user, "read", "article", resource)).toBe(true);
     expect(hasPermission(user, "publish", "article", resource)).toBe(true);
   });
+  it("allows wildcard actions on another resource", () => {
+    const user = {
+      id: "admin-1",
+      roles: ["admin"],
+    };
+
+    const resource = {
+      ownerId: "user-1",
+    };
+
+    expect(hasPermission(user, "create", "user", resource)).toBe(true);
+  });
+
+  it("denies wildcard access when an explicit deny exists", () => {
+    const user = {
+      id: "admin-1",
+      roles: ["admin"],
+    };
+
+    const resource = {
+      ownerId: "user-1",
+    };
+
+    expect(hasPermission(user, "delete", "user", resource)).toBe(false);
+  });
 });

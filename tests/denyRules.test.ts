@@ -53,4 +53,16 @@ describe("Deny Rules", () => {
 
     expect(hasPermission(user, "delete", "user", resource)).toBe(false);
   });
+  it("denies an unknown role", () => {
+    const user = {
+      id: "user-1",
+      roles: ["manager"],
+    };
+
+    const resource = {
+      ownerId: "user-1",
+    };
+
+    expect(hasPermission(user, "read", "article", resource)).toBe(false);
+  });
 });

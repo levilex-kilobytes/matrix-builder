@@ -53,4 +53,16 @@ describe("Ownership Rules", () => {
 
     expect(hasPermission(user, "update", "article", resource)).toBe(false);
   });
+  it("denies a user with an unknown role from updating their own resource", () => {
+    const user = {
+      id: "user-1",
+      roles: ["manager"],
+    };
+
+    const resource = {
+      ownerId: "user-1",
+    };
+
+    expect(hasPermission(user, "update", "article", resource)).toBe(false);
+  });
 });
